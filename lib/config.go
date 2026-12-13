@@ -43,6 +43,10 @@ type Config struct {
 			CredentialsFile   string
 			UsageOnly         bool
 		}
+		DeepSeek struct {
+			APIKey        string
+			APIKeyCommand string
+		}
 		Hetzner struct {
 			APIKey        string
 			APIKeyCommand string
@@ -85,6 +89,8 @@ func Cfg() (Config, error) {
 	viper.SetDefault("Service.Codex.AccountID", "")
 	viper.SetDefault("Service.Codex.CredentialsFile", "")
 	viper.SetDefault("Service.Codex.UsageOnly", false)
+	viper.SetDefault("Service.DeepSeek.APIKey", "")
+	viper.SetDefault("Service.DeepSeek.APIKeyCommand", "")
 	viper.SetDefault("Service.Hetzner.APIKey", "")
 	viper.SetDefault("Service.Hetzner.APIKeyCommand", "")
 	viper.SetDefault("Service.Hetzner.Gross", false)

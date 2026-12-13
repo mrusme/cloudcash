@@ -12,6 +12,7 @@ import (
 	"xn--gckvb8fzb.com/cloudcash/cloud/aws"
 	"xn--gckvb8fzb.com/cloudcash/cloud/claude"
 	"xn--gckvb8fzb.com/cloudcash/cloud/codex"
+	"xn--gckvb8fzb.com/cloudcash/cloud/deepseek"
 	"xn--gckvb8fzb.com/cloudcash/cloud/digitalocean"
 	"xn--gckvb8fzb.com/cloudcash/cloud/github"
 	"xn--gckvb8fzb.com/cloudcash/cloud/hetzner"
@@ -71,6 +72,7 @@ func run() int {
 		register(c, "github", "GitHub", github.New),
 		register(c, "claude", "Claude", claude.New),
 		register(c, "codex", "Codex", codex.New),
+		register(c, "deepseek", "DeepSeek", deepseek.New),
 		register(c, "hetzner", "Hetzner", hetzner.New),
 	)
 	if err != nil {

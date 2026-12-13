@@ -24,6 +24,7 @@ Check your cloud spending from the CLI, from
 - [x] Amazon Web Services
 - [x] Claude _(subscription usage, see note below)_
 - [x] Codex _(subscription usage, see note below)_
+- [x] DeepSeek _(balance, see note below)_
 - [x] DigitalOcean
 - [x] GitHub
 - [ ] [Google Cloud Platform](https://cloud.google.com/go/billing/apiv1) _(have
@@ -91,6 +92,9 @@ Enabled = true
 
 [Service.Codex]
 Enabled = true
+
+[Service.DeepSeek]
+APIKey = "XXXX"
 
 [Service.Hetzner]
 APIKey = "XXXX"
@@ -186,6 +190,17 @@ its `/status` output. Newer Codex versions can keep credentials in the system
 keyring instead of `auth.json`, in which case there is no token to read and you
 have to set `OAuthToken` yourself. OpenAI's _documented_ costs and usage APIs
 cover platform spending only and need an admin key.
+
+_**Note regarding DeepSeek:**_ DeepSeek's API only reports your account's
+balance, which fills `{{.Status.AccountBalance}}` in `USD` or `CNY`, including
+granted credit. There's no API for spending, however, and the usage page of the
+web console needs the browser session instead of an API key, meaning that
+`CurrentCharges` and `PreviousCharges` stay at zero. To show the balance in
+Waybar instead of `DeepSeek 0 USD`, check the service ID in `Pango`:
+
+```
+Pango = '{{.Name}}{{if eq .ID "deepseek"}} {{.Status.AccountBalance}} {{.Status.Currency}}{{else if not .UsageOnly}} {{.Status.CurrentCharges}} {{.Status.Currency}}{{end}}'
+```
 
 _**Note regarding Hetzner:**_ Hetzner Cloud has no billing endpoint, so charges
 are calculated locally. The
